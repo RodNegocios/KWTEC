@@ -1,0 +1,13 @@
+# A raiz do repositório é a raiz pública do site.
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(?:\.git|originais)(?:/|$) - [F,NC]
+    RewriteRule ^README\.md$ - [F,NC]
+
+    # Atalhos para links compartilhados. Não interceptar arquivos ausentes.
+    RewriteRule ^(inicio|equipamentos|sobre|contato|epis)/?$ /#$1 [R=302,NE,L]
+    RewriteRule ^catalogo/?$ /#equipamentos [R=302,NE,L]
+</IfModule>
